@@ -1,0 +1,95 @@
+line-length = 120
+target-version = "py311"
+fix = true # Automatically fix violations when possible
+preview = true # Enable preview rules including E302
+
+# Exclude directories
+exclude = [
+    "docs/",
+]
+
+[lint]
+select = [
+    "E",   # pycodestyle errors (PEP 8)
+    "F",   # pyflakes errors (unused imports, undefined names)
+    "B",   # bugbear errors (security, correctness)
+    "W",   # pycodestyle warnings
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming (naming conventions)
+    "UP",  # pyupgrade (syntax upgrades)
+    "PL",  # pylint (static analysis)
+    "RUF", # Ruff-specific rules
+    "D",   # pydocstyle (docstring conventions)
+    "C4",  # flake8-comprehensions (list/dict/set comprehensions)
+    "PTH", # Use pathlib instead of os.path
+    "SIM", # Code simplification
+    "ARG", # Unused arguments
+    "RET", # Return statement improvements
+    "PT",  # pytest best practices
+    "COM", # Trailing commas
+    "S",   # Security rules (bandit)
+    "Q",   # flake8-quotes (consistent quote style)
+    "ICN", # flake8-import-conventions (standard import aliases)
+    "PIE", # flake8-pie (misc linting improvements)
+    "ISC", # flake8-implicit-str-concat (implicit string concatenation)
+    "LOG", # flake8-logging (logging best practices)
+    "FURB", # refurb (code modernization and refactoring)
+    "PERF", # perflint (performance anti-patterns)
+    "FA",  # flake8-future-annotations (modern type annotations)
+    "RSE", # flake8-raise (exception raising best practices)
+    "ANN", # flake8-annotations (enforces type annotations)
+]
+ignore = [
+    "SIM108", # f-string can be simplified (false positive with nested f-strings)
+    "D212",    # Multi-line docstring summary should start at the first line
+    "PLW0603", # Global variable
+    "PLR6301", # Method could be a function (no-self-use)
+    "FURB152", # Auto-converting float literals to math constants (breaks tests)
+    "EM101",   # Exception must not use string literal (too strict)
+    "EM102",   # Exception must not use f-string literal (too strict)
+    "E501",    # Line length handled by Ruff
+    "ANN401", # Dynamoc typed expressions allowed
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false  # Keep trailing commas (consistent with COM rules)
+line-ending = "auto"
+
+[lint.isort]
+known-first-party = ["src"]
+known-third-party = ["pytest"]
+force-single-line = false
+combine-as-imports = true
+split-on-trailing-comma = false
+force-sort-within-sections = true
+order-by-type = false
+relative-imports-order = "closest-to-furthest"
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.flake8-quotes]
+inline-quotes = "double"
+multiline-quotes = "double"
+
+[lint.flake8-import-conventions.aliases]
+# Standard import aliases
+numpy = "np"
+pandas = "pd"
+matplotlib = "mpl"
+"matplotlib.pyplot" = "plt"
+seaborn = "sns"
+
+[lint.per-file-ignores]
+# Test files can use assert statements and have different rules
+"tests/**/*.py" = [
+    "S101",
+    "D",
+    "PLR2004",
+] # Allow asserts, no docstrings, magic numbers OK
+"**/test_*.py" = ["S101", "D", "PLR2004"]
+"OneTime/batch_migrate_*.py" = ["S404", "S603"]
+"migrate_*.py" = ["S404", "S603"]

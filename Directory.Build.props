@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      CA1707: Identifiers should not contain underscores.
+      Suppressed globally because test methods intentionally use the
+      Method_Scenario_Expected underscore convention per .NET runtime style.
+    -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+    <!--
+      CA1416: Validate platform compatibility.
+      This repo targets Windows exclusively; cross-platform warnings are not applicable.
+    -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!--
+      CA1515: Types can be made internal.
+      Public types are intentional in this codebase.
+    -->
+    <NoWarn>$(NoWarn);CA1515</NoWarn>
+  </PropertyGroup>
+</Project>

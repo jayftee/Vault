@@ -1,0 +1,44 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+trim_trailing_whitespace = true
+
+# Python files
+[*.py]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# Encoding
+charset = utf-8
+
+# Docstrings and comments
+block_comment_start = """
+block_comment = *
+block_comment_end = """
+
+# Make sure last line has an ending
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# YAML files (for GitHub Actions)
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# Markdown files
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Requirements files
+[requirements*.txt]
+indent_style = space
+indent_size = 4

@@ -1,0 +1,12 @@
+-r requirements.txt
+pytest==7.4.2
+ruff==0.0.290
+pytest-cov==4.1.0
+debugpy==1.8.0
+pre-commit==3.5.0
+mypy==1.5.1
+hypothesis==6.92.1
+PyGithub>=2.1.1
+sphinx>=7.2.0
+sphinx-rtd-theme>=2.0.0
+myst-parser>=2.0.0

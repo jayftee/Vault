@@ -1,0 +1,47 @@
+@Vault.RestApi_HostAddress = http://localhost:5062
+@vaultId = payroll
+@secretName = db-password
+
+### Health - liveness
+GET {{Vault.RestApi_HostAddress}}/api/v1/health/live
+Accept: application/json
+
+### Health - readiness
+GET {{Vault.RestApi_HostAddress}}/api/v1/health/ready
+Accept: application/json
+
+### List secrets
+GET {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets?limit=50&offset=0&showDeleted=false
+Accept: application/json
+
+### Create secret
+POST {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets
+Content-Type: application/json
+
+{
+	"name": "{{secretName}}",
+	"value": "InitialPassword!",
+	"readerGroup": "TEAM_PAYROLL_READERS"
+}
+
+### Get secret
+GET {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets/{{secretName}}
+Accept: application/json
+
+### Update secret (replace If-Match with ETag from Get)
+PUT {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets/{{secretName}}
+Content-Type: application/json
+If-Match: W/"ZGIgcGFzc3dvcmQ="
+
+{
+	"value": "RotatedPassword!",
+	"readerGroup": "TEAM_PAYROLL_READERS"
+}
+
+### Delete secret (replace If-Match with current ETag)
+DELETE {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets/{{secretName}}
+If-Match: W/"ZGIgcGFzc3dvcmQ="
+
+### Restore secret
+POST {{Vault.RestApi_HostAddress}}/api/v1/vaults/{{vaultId}}/secrets/{{secretName}}/restore
+Accept: application/json
